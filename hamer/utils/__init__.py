@@ -18,6 +18,9 @@ def recursive_to(x: Any, target: torch.device):
     if isinstance(x, dict):
         return {k: recursive_to(v, target) for k, v in x.items()}
     elif isinstance(x, torch.Tensor):
+        # MPS does not support float64 — downcast to float32
+        if str(target) == 'mps' and x.dtype == torch.float64:
+            x = x.float()
         return x.to(target)
     elif isinstance(x, list):
         return [recursive_to(i, target) for i in x]

@@ -1,18 +1,26 @@
 from __future__ import annotations
 
 import os
+import sys
+
+# macOS: use native CGL instead of EGL (EGL does not exist on macOS)
+if 'PYOPENGL_PLATFORM' not in os.environ:
+    os.environ['PYOPENGL_PLATFORM'] = 'darwin' if sys.platform == 'darwin' else 'egl'
+
+# project root directory
+ROOT_DIR = "./"
+VIT_DIR = os.path.join(ROOT_DIR, "third-party/ViTPose")
+
+# Add ViTPose fork to sys.path BEFORE importing mmpose so that
+# the ViT backbone (not in the PyPI mmpose package) gets registered.
+if VIT_DIR not in sys.path:
+    sys.path.insert(0, VIT_DIR)
 
 import numpy as np
 import torch
 import torch.nn as nn
 
 from mmpose.apis import inference_top_down_pose_model, init_pose_model, process_mmdet_results, vis_pose_result
-
-os.environ["PYOPENGL_PLATFORM"] = "egl"
-
-# project root directory
-ROOT_DIR = "./"
-VIT_DIR = os.path.join(ROOT_DIR, "third-party/ViTPose")
 
 class ViTPoseModel(object):
     MODEL_DICT = {

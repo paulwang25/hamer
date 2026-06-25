@@ -1,6 +1,7 @@
 import os
+import sys
 if 'PYOPENGL_PLATFORM' not in os.environ:
-    os.environ['PYOPENGL_PLATFORM'] = 'egl'
+    os.environ['PYOPENGL_PLATFORM'] = 'darwin' if sys.platform == 'darwin' else 'egl'
 import torch
 from torchvision.utils import make_grid
 import numpy as np

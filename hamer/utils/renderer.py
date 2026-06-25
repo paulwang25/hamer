@@ -1,6 +1,7 @@
 import os
+import sys
 if 'PYOPENGL_PLATFORM' not in os.environ:
-    os.environ['PYOPENGL_PLATFORM'] = 'egl'
+    os.environ['PYOPENGL_PLATFORM'] = 'darwin' if sys.platform == 'darwin' else 'egl'
 import torch
 import numpy as np
 import pyrender

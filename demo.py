@@ -1,7 +1,8 @@
+import os
+os.environ.setdefault('PYOPENGL_PLATFORM', 'darwin')  # macOS: use native CGL, not EGL
 from pathlib import Path
 import torch
 import argparse
-import os
 import cv2
 import numpy as np
 
@@ -38,7 +39,12 @@ def main():
     model, model_cfg = load_hamer(args.checkpoint)
 
     # Setup HaMeR model
-    device = torch.device('cuda') if torch.cuda.is_available() else torch.device('cpu')
+    if torch.cuda.is_available():
+        device = torch.device('cuda')
+    elif torch.backends.mps.is_available():
+        device = torch.device('mps')
+    else:
+        device = torch.device('cpu')
     model = model.to(device)
     model.eval()
 
